@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+### Changed
+
+- The stubs follow Contact Form 7 6.2.7, up from 6.2.6. The PHP floor of the package is 8.3, the "Requires PHP" of that release
+
 ## [6.2.6] - 2026-11-23
 
 ### Added

@@ -2998,7 +2998,7 @@ namespace {
         /**
          * The human-readable version of the schema.
          */
-        const version = 'SWV Core 2026-09-20';
+        const version = \RockLobsterInc\Swv\Vocabulary::VERSION;
         /**
          * Rule properties.
          */
@@ -3713,7 +3713,7 @@ namespace {
          * @param string $id Payment Intent identifier.
          * @return array<string, mixed>|bool An associative array if 200 OK, false otherwise.
          */
-        public function retrieve_payment_intent($id)
+        public function retrieve_payment_intent(string $id)
         {
             return array();
         }
@@ -3726,7 +3726,7 @@ namespace {
          * @param array<string, mixed> $parameters Parameters.
          * @return array<string, mixed>|bool An associative array if 200 OK, false otherwise.
          */
-        public function update_payment_intent($id, $parameters)
+        public function update_payment_intent(string $id, $parameters)
         {
             return array();
         }
@@ -4152,11 +4152,12 @@ namespace RockLobsterInc\Swv\Rules {
     final class AllRule extends \RockLobsterInc\Swv\CompositeRule
     {
         const RULE_NAME = "all";
+        const DESCRIPTION = "An `all` rule verifies that all child rules in the `rules` property that match the current context pass validation. Child rules are evaluated in order from the top; if any rule fails, the iteration terminates at that point.";
         /**
          * Rule properties.
          */
-        public readonly string $field;
-        public readonly string $error;
+        public readonly ?string $field;
+        public readonly ?string $error;
         /**
          * Constructor.
          *
@@ -4194,11 +4195,12 @@ namespace RockLobsterInc\Swv\Rules {
     final class AnyRule extends \RockLobsterInc\Swv\CompositeRule
     {
         const RULE_NAME = "any";
+        const DESCRIPTION = "An `any` rule verifies that at least one child rule in the `rules` property that matches the current context passes validation. Child rules are evaluated in order from the top; if any rule passes, the iteration terminates at that point.";
         /**
          * Rule properties.
          */
-        public readonly string $field;
-        public readonly string $error;
+        public readonly ?string $field;
+        public readonly ?string $error;
         /**
          * Constructor.
          *
@@ -4236,6 +4238,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class DateRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "date";
+        const DESCRIPTION = "A `date` rule verifies that the field specified by the `field` property is empty or contains a date value in the YYYY-MM-DD format.";
         /**
          * Rule properties.
          */
@@ -4288,6 +4291,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class DayofweekRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "dayofweek";
+        const DESCRIPTION = "A `dayofweek` rule verifies that the field specified by the `field` property is empty or contains a date value that is on the day of the week specified by the `accept` property. The `accept` property accepts an array of ISO 8601 integer values representing the days of the week (1 through 7, with 1 being Monday and 7 being Sunday).";
         /**
          * Rule properties.
          */
@@ -4331,6 +4335,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class EmailRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "email";
+        const DESCRIPTION = "An `email` rule verifies that the field specified by the `field` property is empty or contains a valid email address.";
         /**
          * Rule properties.
          */
@@ -4385,6 +4390,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class EnumRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "enum";
+        const DESCRIPTION = "An `enum` rule verifies that the field specified by the `field` property is empty or contains a string value that matches one of the values specified by the `accept` property.";
         /**
          * Rule properties.
          */
@@ -4428,6 +4434,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class FileRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "file";
+        const DESCRIPTION = "A `file` rule verifies that the field specified by the `field` property is empty or contains a file object value, and its file type matches one of the file types specified by the `accept` property.";
         const MIME_TYPES = ["application/java" => ["class"], "application/javascript" => ["js"], "application/msword" => ["doc"], "application/octet-stream" => ["psd", "xcf"], "application/onenote" => ["onetoc", "onetoc2", "onetmp", "onepkg"], "application/oxps" => ["oxps"], "application/pdf" => ["pdf"], "application/rar" => ["rar"], "application/rtf" => ["rtf"], "application/ttaf+xml" => ["dfxp"], "application/vnd.apple.keynote" => ["key"], "application/vnd.apple.numbers" => ["numbers"], "application/vnd.apple.pages" => ["pages"], "application/vnd.ms-access" => ["mdb"], "application/vnd.ms-excel" => ["xla", "xls", "xlt", "xlw"], "application/vnd.ms-excel.addin.macroEnabled.12" => ["xlam"], "application/vnd.ms-excel.sheet.binary.macroEnabled.12" => ["xlsb"], "application/vnd.ms-excel.sheet.macroEnabled.12" => ["xlsm"], "application/vnd.ms-excel.template.macroEnabled.12" => ["xltm"], "application/vnd.ms-powerpoint" => ["pot", "pps", "ppt"], "application/vnd.ms-powerpoint.addin.macroEnabled.12" => ["ppam"], "application/vnd.ms-powerpoint.presentation.macroEnabled.12" => ["pptm"], "application/vnd.ms-powerpoint.slide.macroEnabled.12" => ["sldm"], "application/vnd.ms-powerpoint.slideshow.macroEnabled.12" => ["ppsm"], "application/vnd.ms-powerpoint.template.macroEnabled.12" => ["potm"], "application/vnd.ms-project" => ["mpp"], "application/vnd.ms-word.document.macroEnabled.12" => ["docm"], "application/vnd.ms-word.template.macroEnabled.12" => ["dotm"], "application/vnd.ms-write" => ["wri"], "application/vnd.ms-xpsdocument" => ["xps"], "application/vnd.oasis.opendocument.chart" => ["odc"], "application/vnd.oasis.opendocument.database" => ["odb"], "application/vnd.oasis.opendocument.formula" => ["odf"], "application/vnd.oasis.opendocument.graphics" => ["odg"], "application/vnd.oasis.opendocument.presentation" => ["odp"], "application/vnd.oasis.opendocument.spreadsheet" => ["ods"], "application/vnd.oasis.opendocument.text" => ["odt"], "application/vnd.openxmlformats-officedocument.presentationml.presentation" => ["pptx"], "application/vnd.openxmlformats-officedocument.presentationml.slide" => ["sldx"], "application/vnd.openxmlformats-officedocument.presentationml.slideshow" => ["ppsx"], "application/vnd.openxmlformats-officedocument.presentationml.template" => ["potx"], "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" => ["xlsx"], "application/vnd.openxmlformats-officedocument.spreadsheetml.template" => ["xltx"], "application/vnd.openxmlformats-officedocument.wordprocessingml.document" => ["docx"], "application/vnd.openxmlformats-officedocument.wordprocessingml.template" => ["dotx"], "application/wordperfect" => ["wp", "wpd"], "application/x-7z-compressed" => ["7z"], "application/x-gzip" => ["gz", "gzip"], "application/x-msdownload" => ["exe"], "application/x-shockwave-flash" => ["swf"], "application/x-tar" => ["tar"], "application/zip" => ["zip"], "audio/3gpp" => ["3gp", "3gpp"], "audio/3gpp2" => ["3g2", "3gp2"], "audio/aac" => ["aac"], "audio/flac" => ["flac"], "audio/midi" => ["mid", "midi"], "audio/mpeg" => ["mp3", "m4a", "m4b"], "audio/ogg" => ["ogg", "oga"], "audio/wav" => ["wav", "x-wav"], "audio/x-matroska" => ["mka"], "audio/x-ms-wax" => ["wax"], "audio/x-ms-wma" => ["wma"], "audio/x-realaudio" => ["ra", "ram"], "image/avif" => ["avif"], "image/bmp" => ["bmp"], "image/gif" => ["gif"], "image/heic" => ["heic"], "image/heic-sequence" => ["heic", "heics"], "image/heif" => ["heic", "heif"], "image/heif-sequence" => ["heic", "heifs"], "image/jpeg" => ["jpg", "jpeg", "jpe"], "image/png" => ["png"], "image/tiff" => ["tiff", "tif"], "image/webp" => ["webp"], "image/x-icon" => ["ico"], "text/calendar" => ["ics"], "text/css" => ["css"], "text/csv" => ["csv"], "text/html" => ["htm", "html"], "text/plain" => ["txt", "asc", "c", "cc", "h", "srt"], "text/richtext" => ["rtx"], "text/tab-separated-values" => ["tsv"], "text/vtt" => ["vtt"], "video/3gpp" => ["3gp", "3gpp"], "video/3gpp2" => ["3g2", "3gp2"], "video/avi" => ["avi"], "video/divx" => ["divx"], "video/mp4" => ["mp4", "m4v"], "video/mpeg" => ["mpeg", "mpg", "mpe"], "video/ogg" => ["ogv"], "video/quicktime" => ["mov", "qt"], "video/webm" => ["webm"], "video/x-flv" => ["flv"], "video/x-matroska" => ["mkv"], "video/x-ms-asf" => ["asf", "asx"], "video/x-ms-wm" => ["wm"], "video/x-ms-wmv" => ["wmv"], "video/x-ms-wmx" => ["wmx"]];
         /**
          * Rule properties.
@@ -4482,6 +4489,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MaxDateRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "maxdate";
+        const DESCRIPTION = "A `maxdate` rule verifies that the field specified by the `field` property is empty or contains a date value that is not later than the date specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4525,6 +4533,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MaxFilesizeRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "maxfilesize";
+        const DESCRIPTION = "A `maxfilesize` rule verifies that the field specified by the `field` property is empty or contains a file object value, and if it's filled, the file size (in bytes) is not larger than the size specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4568,6 +4577,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MaxItemsRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "maxitems";
+        const DESCRIPTION = "A `maxitems` rule verifies that the number of selected fields (specified by the `field` property) is zero or a number not larger than the number specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4611,6 +4621,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MaxLengthRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "maxlength";
+        const DESCRIPTION = "A `maxlength` rule counts the characters (as UTF-16 code units) in the fields specified by the `field` property. It verifies that the total number of characters is zero or a number not larger than the number specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4654,6 +4665,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MaxNumberRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "maxnumber";
+        const DESCRIPTION = "A `maxnumber` rule verifies that the field specified by the `field` property is empty or contains a numerical value that is not greater than the number specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4697,6 +4709,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MinDateRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "mindate";
+        const DESCRIPTION = "A `mindate` rule verifies that the field specified by the `field` property is empty or contains a date value that is not earlier than the date specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4740,6 +4753,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MinFilesizeRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "minfilesize";
+        const DESCRIPTION = "A `minfilesize` rule verifies that the field specified by the `field` property is empty or contains a file object value, and if it's filled, the file size (in bytes) is not smaller than the size specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4783,6 +4797,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MinItemsRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "minitems";
+        const DESCRIPTION = "A `minitems` rule verifies that the number of selected fields (specified by the `field` property) is zero or a number not smaller than the number specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4826,6 +4841,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MinLengthRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "minlength";
+        const DESCRIPTION = "A `minlength` rule counts the characters (as UTF-16 code units) in the fields specified by the `field` property. It verifies that the total number of characters is zero or a number not smaller than the number specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4869,6 +4885,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class MinNumberRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "minnumber";
+        const DESCRIPTION = "A `minnumber` rule verifies that the field specified by the `field` property is empty or contains a numerical value that is not lower than the number specified by the `threshold` property.";
         /**
          * Rule properties.
          */
@@ -4912,6 +4929,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class NumberRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "number";
+        const DESCRIPTION = "A `number` rule verifies that the field specified by the `field` property is empty or contains a string value that represents a floating-point number.";
         /**
          * Rule properties.
          */
@@ -4965,6 +4983,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class RequiredFileRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "requiredfile";
+        const DESCRIPTION = "A `requiredfile` rule verifies that the field specified by the `field` property has a file object value.";
         /**
          * Rule properties.
          */
@@ -5007,6 +5026,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class RequiredRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "required";
+        const DESCRIPTION = "A `required` rule verifies that the field specified by the `field` property has a string value.";
         /**
          * Rule properties.
          */
@@ -5049,6 +5069,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class StepNumberRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "stepnumber";
+        const DESCRIPTION = "A `stepnumber` rule verifies that the field specified by the `field` property is empty or contains a numerical value that matches one of the allowed values calculated based on the `base` and `interval` properties. Specifically, when the field value equals the base value plus an integral multiple of the interval value, the rule is validated. Both the `base` and `interval` properties must have integer or floating-point values.";
         /**
          * Rule properties.
          */
@@ -5093,6 +5114,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class TelRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "tel";
+        const DESCRIPTION = "A `tel` rule verifies that the field specified by the `field` property is empty or contains a telephone number.";
         /**
          * Rule properties.
          */
@@ -5144,6 +5166,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class TimeRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "time";
+        const DESCRIPTION = "A `time` rule verifies that the field specified by the `field` property is empty or contains a time value in the hh:mm or hh:mm:ss format.";
         /**
          * Rule properties.
          */
@@ -5197,6 +5220,7 @@ namespace RockLobsterInc\Swv\Rules {
     final class UrlRule extends \RockLobsterInc\Swv\AbstractRule
     {
         const RULE_NAME = "url";
+        const DESCRIPTION = "A `url` rule verifies that the field specified by the `field` property is empty or contains a valid URL (only 'http' and 'https' protocols are acceptable).";
         const ALLOWED_PROTOCOLS = ["http", "https"];
         /**
          * Rule properties.
@@ -5244,6 +5268,17 @@ namespace RockLobsterInc\Swv\Rules {
         public function toArray(): array
         {
             return array();
+        }
+    }
+}
+namespace RockLobsterInc\Swv {
+    final class Vocabulary
+    {
+        const VERSION = "2026-09-20";
+        const IDENTIFIER = "https://raw.githubusercontent.com/rocklobster-in/swv/refs/tags/" . self::VERSION . "/schema.json";
+        const RULES = ["all" => "\\RockLobsterInc\\Swv\\Rules\\AllRule", "any" => "\\RockLobsterInc\\Swv\\Rules\\AnyRule", "date" => "\\RockLobsterInc\\Swv\\Rules\\DateRule", "dayofweek" => "\\RockLobsterInc\\Swv\\Rules\\DayofweekRule", "email" => "\\RockLobsterInc\\Swv\\Rules\\EmailRule", "enum" => "\\RockLobsterInc\\Swv\\Rules\\EnumRule", "file" => "\\RockLobsterInc\\Swv\\Rules\\FileRule", "maxdate" => "\\RockLobsterInc\\Swv\\Rules\\MaxDateRule", "maxfilesize" => "\\RockLobsterInc\\Swv\\Rules\\MaxFilesizeRule", "maxitems" => "\\RockLobsterInc\\Swv\\Rules\\MaxItemsRule", "maxlength" => "\\RockLobsterInc\\Swv\\Rules\\MaxLengthRule", "maxnumber" => "\\RockLobsterInc\\Swv\\Rules\\MaxNumberRule", "mindate" => "\\RockLobsterInc\\Swv\\Rules\\MinDateRule", "minfilesize" => "\\RockLobsterInc\\Swv\\Rules\\MinFilesizeRule", "minitems" => "\\RockLobsterInc\\Swv\\Rules\\MinItemsRule", "minlength" => "\\RockLobsterInc\\Swv\\Rules\\MinLengthRule", "minnumber" => "\\RockLobsterInc\\Swv\\Rules\\MinNumberRule", "number" => "\\RockLobsterInc\\Swv\\Rules\\NumberRule", "required" => "\\RockLobsterInc\\Swv\\Rules\\RequiredRule", "requiredfile" => "\\RockLobsterInc\\Swv\\Rules\\RequiredFileRule", "stepnumber" => "\\RockLobsterInc\\Swv\\Rules\\StepNumberRule", "tel" => "\\RockLobsterInc\\Swv\\Rules\\TelRule", "time" => "\\RockLobsterInc\\Swv\\Rules\\TimeRule", "url" => "\\RockLobsterInc\\Swv\\Rules\\UrlRule"];
+        public static function getMetaSchema(): array
+        {
         }
     }
 }
@@ -6730,8 +6765,13 @@ namespace {
     /**
      * Returns an associative array of SWV rules.
      */
+<<<<<<< curated
     function wpcf7_swv_available_rules(): array {
         return array();
+=======
+    function wpcf7_swv_available_rules(): array
+    {
+>>>>>>> cf7-6.2.7
     }
     /**
      * Creates an SWV rule object.
@@ -7367,7 +7407,11 @@ namespace {
     {
         return null;
     }
+<<<<<<< curated
     function wpcf7_remove_captcha(string $prefix): ?bool
+=======
+    function wpcf7_remove_captcha(string $prefix)
+>>>>>>> cf7-6.2.7
     {
         return null;
     }

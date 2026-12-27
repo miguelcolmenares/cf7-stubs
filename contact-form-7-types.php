@@ -16,7 +16,7 @@ namespace {
      * Contact Form 7 Constants
      */
     if (!defined('WPCF7_VERSION')) {
-        define('WPCF7_VERSION', '6.2.6');
+        define('WPCF7_VERSION', '6.2.7');
     }
     
     if (!defined('WPCF7_PLUGIN_BASENAME')) {
